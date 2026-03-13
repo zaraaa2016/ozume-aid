@@ -8,10 +8,11 @@
 <body>
 
    
-    <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="az">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Məni Bağışla 🥺</title>
     <style>
         body {
@@ -20,58 +21,68 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #ffecf2; /* Şirin çəhrayı fon */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f5; /* Daha yumşaq lavanda-çəhrayı fon */
+            font-family: 'Segoe UI', cursive, sans-serif;
             overflow: hidden;
         }
 
         .container {
             text-align: center;
             background: white;
-            padding: 40px;
-            border-radius: 30px;
-            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
-            border: 3px solid #ffb6c1;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(255, 182, 193, 0.5);
+            border: 4px solid #ffb6c1;
             z-index: 100;
             position: relative;
+            max-width: 400px;
         }
 
         h1 {
             color: #ff4d6d;
-            font-size: 28px;
-            margin-bottom: 20px;
+            font-size: 32px;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
 
-        .buttons {
+        /* DÜZƏLİŞ: Düymələri yan-yana gətirən konteyner */
+        .buttons-wrapper {
             display: flex;
             justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
+            align-items: center;
+            gap: 25px; /* Düymələr arasındakı məsafə */
+            margin-top: 30px;
+            min-height: 60px;
         }
 
         button {
             padding: 15px 35px;
-            font-size: 18px;
+            font-size: 20px;
             border: none;
-            border-radius: 15px;
+            border-radius: 20px;
             cursor: pointer;
             font-weight: bold;
-            transition: 0.3s;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         #yesBtn {
             background-color: #ff4d6d;
             color: white;
-            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            box-shadow: 0 8px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
         }
 
         #noBtn {
-            background-color: #ffccd5;
+            background-color: #ffe4e1;
             color: #ff4d6d;
-            position: absolute; /* Qaçması üçün vacibdir */
+            position: relative; /* İlk başda yan-yana durması üçün vacibdir */
+            border: 2px solid #ffb6c1;
         }
 
-        /* Yağış elementlərinin stili */
+        /* Yağış effektləri */
         .emoji {
             position: fixed;
             top: -50px;
@@ -87,17 +98,22 @@
                 transform: translateY(110vh) rotate(360deg);
             }
         }
+
+        img {
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1 id="text">Hələ də küsülüyük? 👉👈</h1>
-        <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4ZzRndmZ6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmRlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" width="180">
+        <h1 id="text">barisag qodug? 👉👈</h1>
+        <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4ZzRndmZ6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmRlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" width="200">
         
-        <div class="buttons">
-            <button id="yesBtn">Hə, barışdıq! ❤️</button>
-            <button id="noBtn">Yox, hələ yox 🙄</button>
+        <div class="buttons-wrapper">
+            <button id="yesBtn">Hə ❤️</button>
+            <button id="noBtn">Yox 🙄</button>
         </div>
     </div>
 
@@ -112,35 +128,38 @@
             e.classList.add('emoji');
             e.innerHTML = emojiSymbol;
             e.style.left = Math.random() * 100 + 'vw';
-            // Təsadüfi sürət
             e.style.animationDuration = (Math.random() * 2 + 1) + 's';
             document.body.appendChild(e);
 
-            // Ekrandan çıxandan sonra silinsin
             setTimeout(() => {
                 e.remove();
             }, 3000);
         }
 
-        // "Yox" düyməsinin hərəkəti
+        // "Yox" düyməsinin qaçma funksiyası
         noBtn.addEventListener('mouseover', () => {
-            const x = Math.random() * (window.innerWidth - 120);
-            const y = Math.random() * (window.innerHeight - 60);
+            // İlk toxunuşda "absolute" edirik ki, yan-yana düzülüşdən çıxıb qaçsın
+            noBtn.style.position = 'fixed'; 
+            
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
             
             noBtn.style.left = x + 'px';
             noBtn.style.top = y + 'px';
 
-            // Hər qaçanda 5 dənə orta barmaq yağdır
-            for(let i=0; i<5; i++) {
+            // Qaçanda orta barmaq yağdır (istəyirsən bunu başqa emoji ilə dəyişə bilərsən)
+            for(let i=0; i<3; i++) {
                 createEmoji('🖕');
             }
         });
 
-        // "Hə" düyməsinə basanda
+        // "Hə" düyməsinə basanda olanlar
         yesBtn.addEventListener('click', () => {
-            text.innerHTML = "Səni çox sevirəm, qodug! 🥰✨";
-            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4ZzRndmZ6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmRlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiBtOh/giphy.gif";
-            noBtn.style.display = 'none'; // Yox düyməsini itir
+            text.innerHTML = "Səni çox sevirəm, qoduq! 🥰✨";
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4ZzRndmZ6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmRlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiBtOh/giphy.gif";
+            
+            // Yox düyməsini və düymə qutusunu təmizləyirik
+            noBtn.style.display = 'none'; 
 
             // Ürək yağışını başlat
             setInterval(() => {
@@ -152,6 +171,4 @@
     </script>
 
 </body>
-</html>   
-
-         
+</html>
